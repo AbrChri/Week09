@@ -6,7 +6,15 @@ class Controller:
         self._model = model
 
     def handle_statistiche(self, e):
-        pass
+        valore = self._view.dd_serate.value
+        if valore is None:
+            self._view.avviso("Seleziona prima il numero di serate!")
+            return
+
+        n = int(valore)
+        lista = self._model.handle_statistiche(n)
+        self._view.mostra(lista)
+
 
     def handle_programma(self, e):
         pass
